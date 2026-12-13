@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://25j24041et7u"]
+
+[ext_resource type="Texture2D" uid="uid://de4xfb4npvcl7" path="res://sprites/Jiho/JG_Jiho_0.png" id="1_id66m"]
+[ext_resource type="Texture2D" uid="uid://crqv7oy7d3oy4" path="res://sprites/TWJ/TWJ_Jiwoo_0.png" id="2_y5eqs"]
+[ext_resource type="Texture2D" uid="uid://cv448fxnist8y" path="res://sprites/HCM/HCM_Haeun_0.png" id="3_5inmg"]
+[ext_resource type="Texture2D" uid="uid://bdvueo6b2723h" path="res://sprites/SD/SD_Lina_0.png" id="4_p4nn5"]
+[ext_resource type="Texture2D" uid="uid://71nd7a1yexmv" path="res://sprites/MWA/MWA_Ayun_0.png" id="5_8a5s4"]
+[ext_resource type="Script" uid="uid://ugr8x43d8pmm" path="res://scripts/Menu/leave.gd" id="6_xnw27"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbmlx"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfrb0"]
+bg_color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jr4g7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Gallery" type="Node2D" unique_id=175579616]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2009824880]
+offset_left = -60.0
+offset_top = -47.0
+offset_right = 1236.0
+offset_bottom = 769.0
+color = Color(0.63810456, 0.8847679, 1, 1)
+
+[node name="Jiho" type="Sprite2D" parent="." unique_id=1905433841]
+texture_filter = 1
+position = Vector2(102, 534)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_id66m")
+
+[node name="Jiwoo" type="Sprite2D" parent="." unique_id=1971940334]
+texture_filter = 1
+position = Vector2(336.00003, 530.00006)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_y5eqs")
+
+[node name="Hauen" type="Sprite2D" parent="." unique_id=456132651]
+texture_filter = 1
+position = Vector2(541, 536)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_5inmg")
+
+[node name="Lina" type="Sprite2D" parent="." unique_id=631087623]
+texture_filter = 1
+position = Vector2(761.00006, 539.00006)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_p4nn5")
+
+[node name="Ayun" type="Sprite2D" parent="." unique_id=89907680]
+texture_filter = 1
+position = Vector2(999, 517)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_8a5s4")
+
+[node name="Label" type="Label" parent="." unique_id=554725710]
+offset_left = 49.0
+offset_top = 297.0
+offset_right = 1051.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+text = "Jiho              Jiwoo          Hauen       Lina               Ayun"
+
+[node name="Label2" type="Label" parent="." unique_id=1847455451]
+offset_left = 30.0
+offset_top = 383.0
+offset_right = 1032.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Male (He/Him)            Female (She/her)      Female (She/her)    Female (She/her)          Female (She/her)"
+
+[node name="leave" type="Button" parent="." unique_id=1140651470]
+offset_left = 12.0
+offset_top = 20.0
+offset_right = 277.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_vbmlx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qfrb0")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_jr4g7")
+text = "leave"
+script = ExtResource("6_xnw27")
+
+[connection signal="pressed" from="leave" to="leave" method="_on_pressed"]

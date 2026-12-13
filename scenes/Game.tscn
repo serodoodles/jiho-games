@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://g833462ap7ko"]
+
+[ext_resource type="Script" uid="uid://bfoxvgseefmjw" path="res://scripts/handler.gd" id="1_qbsmt"]
+[ext_resource type="Texture2D" uid="uid://b5pwvavo5j72" path="res://sprites/JihoTV/JihoTV_2.png" id="2_78awf"]
+[ext_resource type="Texture2D" uid="uid://bd3jh1idngt4u" path="res://sprites/JihoTV/JihoTV_0.png" id="3_s0nni"]
+[ext_resource type="Texture2D" uid="uid://dts2b4vwi7gwv" path="res://sprites/JihoTV/JihoTV_1.png" id="4_aug50"]
+[ext_resource type="Script" uid="uid://rp3unplmqxdc" path="res://scripts/LifeHandler.gd" id="5_s0nni"]
+[ext_resource type="Script" uid="uid://bwvmdn4i1w6ls" path="res://scripts/AAA.gd" id="6_aug50"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qbsmt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_78awf")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_s0nni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_aug50")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[node name="Game" type="Node2D" unique_id=468001588]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2068174675]
+offset_right = 1245.0
+offset_bottom = 664.0
+color = Color(0.21191698, 0.63129234, 0.95597297, 1)
+
+[node name="Handler" type="Node" parent="." unique_id=408098211]
+script = ExtResource("1_qbsmt")
+
+[node name="Life1" type="AnimatedSprite2D" parent="." unique_id=680960263]
+texture_filter = 1
+position = Vector2(234.99991, 327.99997)
+scale = Vector2(1.7, 1.7)
+sprite_frames = SubResource("SpriteFrames_qbsmt")
+animation = &"idle"
+script = ExtResource("5_s0nni")
+life_ID = 1
+
+[node name="Life2" type="AnimatedSprite2D" parent="." unique_id=1096240341]
+texture_filter = 1
+position = Vector2(535, 328)
+scale = Vector2(1.7, 1.7)
+sprite_frames = SubResource("SpriteFrames_qbsmt")
+animation = &"idle"
+script = ExtResource("5_s0nni")
+life_ID = 2
+
+[node name="Life3" type="AnimatedSprite2D" parent="." unique_id=1122145440]
+texture_filter = 1
+position = Vector2(835, 328)
+scale = Vector2(1.7, 1.7)
+sprite_frames = SubResource("SpriteFrames_qbsmt")
+animation = &"idle"
+script = ExtResource("5_s0nni")
+life_ID = 3
+
+[node name="Timer" type="Timer" parent="." unique_id=1056044367]
+
+[node name="Clear" type="Label" parent="." unique_id=1958634303]
+offset_left = 525.0
+offset_top = 56.0
+offset_right = 664.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "0"
+script = ExtResource("6_aug50")

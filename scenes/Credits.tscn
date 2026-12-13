@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bpyfksxgoby31"]
+
+[ext_resource type="Script" uid="uid://ugr8x43d8pmm" path="res://scripts/Menu/leave.gd" id="1_hi4w3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spvsy"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gw1d4"]
+bg_color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8nor"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Credits" type="Node2D" unique_id=1232721238]
+
+[node name="Songs and SFX" type="Label" parent="." unique_id=344436468]
+offset_left = 65.0
+offset_top = 97.0
+offset_right = 993.0
+offset_bottom = 250.0
+theme_override_font_sizes/font_size = 26
+text = "Error by BloodPixelHero | License: Creative Commons 0 
+flipCard.wav by Splashdust | License: Creative Commons 0 | 
+Soulja Unit - Broken Tune 06 by SouljaUnit | License: Creative Commons 0 
+Shaky Platforms by code_box | License: Creative Commons 0 |"
+
+[node name="EK" type="Label" parent="." unique_id=361358058]
+offset_left = 366.0
+offset_top = 40.0
+offset_right = 530.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
+text = "Songs & SFXs"
+
+[node name="EK2" type="Label" parent="." unique_id=2090123593]
+offset_left = 356.0
+offset_top = 272.0
+offset_right = 520.0
+offset_bottom = 308.0
+theme_override_font_sizes/font_size = 26
+text = "Characters"
+
+[node name="Songs and SFX2" type="Label" parent="." unique_id=922356540]
+offset_left = 78.0
+offset_top = 340.0
+offset_right = 1006.0
+offset_bottom = 493.0
+theme_override_font_sizes/font_size = 26
+text = "Jiho & Jiwoo & Haeun & Lina & Ayun - made by me"
+
+[node name="leave" type="Button" parent="." unique_id=349309116]
+offset_left = 836.0
+offset_top = 560.0
+offset_right = 1101.0
+offset_bottom = 633.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_spvsy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gw1d4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_y8nor")
+text = "leave"
+script = ExtResource("1_hi4w3")
+
+[connection signal="pressed" from="leave" to="leave" method="_on_pressed"]

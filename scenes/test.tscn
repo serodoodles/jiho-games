@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dnkkqpr50h8fh"]
+
+[node name="Node2D" type="Node2D" unique_id=1222411684]
+
+[node name="Button" type="Button" parent="." unique_id=1306605854]
+offset_left = 592.0
+offset_top = 232.0
+offset_right = 680.0
+offset_bottom = 293.0
+text = "Typing"
+
+[node name="Button2" type="Button" parent="." unique_id=993066821]
+offset_left = 328.0
+offset_top = 232.0
+offset_right = 416.0
+offset_bottom = 293.0
+text = "Math"
+
+[node name="Label" type="Label" parent="." unique_id=1212883349]
+offset_left = 325.0
+offset_top = 39.0
+offset_right = 674.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 25
+text = "Welcome to the debug menu
+please choose a game to test"

@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://dv6aj01fbnqsf"]
+
+[ext_resource type="Texture2D" uid="uid://bdvueo6b2723h" path="res://sprites/SD/SD_Lina_0.png" id="1_nisog"]
+[ext_resource type="Texture2D" uid="uid://pffeoeo4slj5" path="res://sprites/SD/SD_Lina_1.png" id="2_2n7ol"]
+[ext_resource type="Texture2D" uid="uid://cio6t5unbbce7" path="res://sprites/SD/SD_Lina_2.png" id="3_stmu7"]
+[ext_resource type="Texture2D" uid="uid://od6ev1eynvgp" path="res://sprites/SD/SD_DrinkBoxes_0.png" id="4_1qxm2"]
+[ext_resource type="Script" uid="uid://bxua7qk3pd33g" path="res://scripts/SD_Lina.gd" id="4_xv2bu"]
+[ext_resource type="Texture2D" uid="uid://68n41t1m2xwb" path="res://sprites/SD/SD_DrinkBoxes_1.png" id="5_u1vy4"]
+[ext_resource type="Texture2D" uid="uid://b7jv38djk500c" path="res://sprites/SD/SD_DrinkBoxes_2.png" id="6_xv2bu"]
+[ext_resource type="Script" uid="uid://b0o080o6ow1wy" path="res://scripts/DrinkBox.gd" id="8_lrqts"]
+[ext_resource type="Script" uid="uid://mqp45mrqix24" path="res://scripts/SortingGame.gd" id="9_lrqts"]
+[ext_resource type="Script" uid="uid://btmvetcm82brl" path="res://scripts/DrinkItem.gd" id="11_pjsij"]
+[ext_resource type="AudioStream" uid="uid://0f5tvi0xwok8" path="res://sounds/sfx/572936__bloodpixelhero__error.wav" id="12_dhth7"]
+[ext_resource type="Texture2D" uid="uid://c0xjqht3ktqmd" path="res://sprites/SD/SD_Drinks_0.png" id="12_pjsij"]
+[ext_resource type="Script" uid="uid://bd30qfqpkdj3h" path="res://scripts/inventory.gd" id="13_dhth7"]
+[ext_resource type="Texture2D" uid="uid://dod2hgb5qlfhh" path="res://sprites/Timer/JihoTimer1.png" id="14_ba1tv"]
+[ext_resource type="Texture2D" uid="uid://dhfdax8o0g160" path="res://sprites/Timer/JihoTimer2.png" id="15_wvwf0"]
+[ext_resource type="Texture2D" uid="uid://bkuc2klvlxpgu" path="res://sprites/Timer/JihoTimer3.png" id="16_slcbb"]
+[ext_resource type="Texture2D" uid="uid://dyh4o3fx4cmbn" path="res://sprites/Timer/JihoTimer4.png" id="17_4vh2k"]
+[ext_resource type="Script" uid="uid://6grbr0rxptva" path="res://scripts/mini_game_timer.gd" id="18_eoj70"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1qxm2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2n7ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_nisog")
+}],
+"loop": false,
+"name": &"correct",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nisog")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_stmu7")
+}],
+"loop": true,
+"name": &"wrong",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xv2bu"]
+size = Vector2(594.75, 1474)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjsij"]
+size = Vector2(36.5, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ootn6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_ba1tv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_wvwf0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_slcbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4vh2k")
+}],
+"loop": false,
+"name": &"timer",
+"speed": 0.0
+}]
+
+[node name="Sorting" type="Node2D" unique_id=449404263]
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=848346785]
+visible = false
+z_index = -2
+offset_right = 1245.0
+offset_bottom = 664.0
+
+[node name="Lina" type="AnimatedSprite2D" parent="." unique_id=1883548027]
+texture_filter = 1
+position = Vector2(544, 204)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1qxm2")
+animation = &"idle"
+script = ExtResource("4_xv2bu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=258276290]
+offset_left = -1.0
+offset_top = 295.0
+offset_right = 1244.0
+offset_bottom = 508.0
+color = Color(0.49782938, 0.21266794, 0.114207454, 1)
+
+[node name="Box1" type="Sprite2D" parent="." unique_id=367163587]
+texture_filter = 1
+position = Vector2(132, 584)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("4_1qxm2")
+
+[node name="Box2" type="Sprite2D" parent="." unique_id=345349141]
+texture_filter = 1
+position = Vector2(544, 583)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("5_u1vy4")
+
+[node name="Box3" type="Sprite2D" parent="." unique_id=1407392440]
+texture_filter = 1
+position = Vector2(970, 584)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("6_xv2bu")
+
+[node name="Area1" type="Area2D" parent="." unique_id=881718769]
+position = Vector2(-247.5, -177.5)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("8_lrqts")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area1" unique_id=980259931]
+position = Vector2(791, 1005)
+shape = SubResource("RectangleShape2D_xv2bu")
+
+[node name="Area2" type="Area2D" parent="." unique_id=1177811900]
+position = Vector2(-247.5, -177.5)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("8_lrqts")
+ID = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2" unique_id=946953977]
+position = Vector2(1571, 1013)
+shape = SubResource("RectangleShape2D_xv2bu")
+debug_color = Color(0.6784433, 0.4103638, 0.76416445, 0.41960785)
+
+[node name="Area3" type="Area2D" parent="." unique_id=188378515]
+position = Vector2(-247.5, -177.5)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("8_lrqts")
+ID = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area3" unique_id=15466896]
+position = Vector2(2373, 1017)
+shape = SubResource("RectangleShape2D_xv2bu")
+debug_color = Color(0.2480556, 0.6132173, 0.49220228, 0.41960785)
+
+[node name="Inventory" type="Sprite2D" parent="." unique_id=665576658]
+texture_filter = 1
+position = Vector2(49, 63)
+scale = Vector2(4, 4)
+texture = ExtResource("12_pjsij")
+script = ExtResource("13_dhth7")
+
+[node name="Timer" type="Timer" parent="." unique_id=2076854434]
+
+[node name="Drink1" type="Sprite2D" parent="." unique_id=274862230]
+texture_filter = 1
+position = Vector2(130.5, 351)
+scale = Vector2(3, 3)
+texture = ExtResource("12_pjsij")
+
+[node name="Area2D" type="Area2D" parent="Drink1" unique_id=1783099436]
+z_index = 2
+position = Vector2(-172.5, -177.5)
+scale = Vector2(0.5, 0.5)
+priority = 1
+script = ExtResource("11_pjsij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Drink1/Area2D" unique_id=1274749026]
+position = Vector2(344.6667, 356.33334)
+shape = SubResource("RectangleShape2D_pjsij")
+
+[node name="Drink2" type="Sprite2D" parent="." unique_id=1408351417]
+texture_filter = 1
+position = Vector2(528.5, 363)
+scale = Vector2(3, 3)
+texture = ExtResource("12_pjsij")
+
+[node name="Area2D" type="Area2D" parent="Drink2" unique_id=1441285982]
+z_index = 2
+position = Vector2(-172.5, -177.5)
+scale = Vector2(0.5, 0.5)
+priority = 1
+script = ExtResource("11_pjsij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Drink2/Area2D" unique_id=1616615532]
+position = Vector2(344.6667, 356.3333)
+shape = SubResource("RectangleShape2D_pjsij")
+
+[node name="Drink3" type="Sprite2D" parent="." unique_id=1562019991]
+texture_filter = 1
+position = Vector2(945.5, 349)
+scale = Vector2(3, 3)
+texture = ExtResource("12_pjsij")
+
+[node name="Area2D" type="Area2D" parent="Drink3" unique_id=848665141]
+position = Vector2(-172.5, -177.5)
+scale = Vector2(0.5, 0.5)
+priority = 1
+script = ExtResource("11_pjsij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Drink3/Area2D" unique_id=2100869560]
+position = Vector2(345.33344, 355.66663)
+shape = SubResource("RectangleShape2D_pjsij")
+
+[node name="Error" type="AudioStreamPlayer2D" parent="." unique_id=399311342]
+stream = ExtResource("12_dhth7")
+
+[node name="GameManager" type="Node" parent="." unique_id=590029373]
+script = ExtResource("9_lrqts")
+
+[node name="MiniGameTimer" type="AnimatedSprite2D" parent="." unique_id=1649426640]
+texture_filter = 1
+position = Vector2(1017, 112.00001)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_ootn6")
+animation = &"timer"
+script = ExtResource("18_eoj70")
+
+[connection signal="mouse_entered" from="Area1" to="Area1" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Area2" to="Area2" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Area3" to="Area3" method="_on_mouse_entered"]
+[connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]
+[connection signal="input_event" from="Drink1/Area2D" to="Drink1/Area2D" method="_on_input_event"]
+[connection signal="input_event" from="Drink2/Area2D" to="Drink2/Area2D" method="_on_input_event"]
+[connection signal="input_event" from="Drink3/Area2D" to="Drink3/Area2D" method="_on_input_event"]

@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://bo7i51tu8hd38"]
+
+[ext_resource type="Script" uid="uid://btli0dxvjni57" path="res://scripts/Menu/MenuLMAO.gd" id="1_upctu"]
+[ext_resource type="Texture2D" uid="uid://68bilc8cjva" path="res://sprites/JihoGames logo.png" id="1_xdvgc"]
+[ext_resource type="Script" uid="uid://bpdrculuvopfe" path="res://scripts/Managers/MusicManager.gd" id="3_11y2r"]
+[ext_resource type="Script" uid="uid://d0ekeiguogskb" path="res://scripts/Menu/MenuButtons.gd" id="3_o0tnf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdvgc"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upctu"]
+bg_color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11y2r"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Menu" type="Node2D" unique_id=561048398]
+script = ExtResource("1_upctu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1222248720]
+offset_left = -32.0
+offset_top = -13.0
+offset_right = 1218.0
+offset_bottom = 662.0
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1894738747]
+position = Vector2(571, 134)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_xdvgc")
+
+[node name="Play my game" type="Button" parent="." unique_id=47470205]
+offset_left = 428.0
+offset_top = 293.0
+offset_right = 693.0
+offset_bottom = 366.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdvgc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_upctu")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_11y2r")
+text = "Start Game"
+script = ExtResource("3_o0tnf")
+
+[node name="Chars" type="Button" parent="." unique_id=34716183]
+offset_left = 355.0
+offset_top = 383.0
+offset_right = 818.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdvgc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_upctu")
+text = "Meet the Characters"
+script = ExtResource("3_o0tnf")
+ID = 1
+
+[node name="Credits" type="Button" parent="." unique_id=2110710613]
+offset_left = 428.0
+offset_top = 487.0
+offset_right = 693.0
+offset_bottom = 560.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdvgc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_upctu")
+text = "Credits"
+script = ExtResource("3_o0tnf")
+ID = 2
+
+[node name="leave" type="Button" parent="." unique_id=1959219216]
+offset_left = 878.0
+offset_top = 534.0
+offset_right = 1143.0
+offset_bottom = 607.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdvgc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_upctu")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_11y2r")
+text = "Quit"
+script = ExtResource("3_o0tnf")
+ID = 3
+
+[node name="HScrollBar" type="HSlider" parent="." unique_id=508068190]
+offset_left = 37.0
+offset_top = 574.0
+offset_right = 393.0
+offset_bottom = 616.0
+max_value = 1.5
+step = 0.001
+value = 1.5
+
+[node name="MusicLOL" type="AudioStreamPlayer2D" parent="." unique_id=825215623]
+script = ExtResource("3_11y2r")
+
+[node name="Label" type="Label" parent="." unique_id=1384396769]
+offset_left = 116.0
+offset_top = 520.0
+offset_right = 234.0
+offset_bottom = 565.0
+theme_override_font_sizes/font_size = 32
+text = "Volume"
+
+[connection signal="pressed" from="Play my game" to="Play my game" method="_on_pressed"]
+[connection signal="pressed" from="Chars" to="Chars" method="_on_pressed"]
+[connection signal="pressed" from="Credits" to="Credits" method="_on_pressed"]
+[connection signal="pressed" from="leave" to="leave" method="_on_pressed"]
+[connection signal="value_changed" from="HScrollBar" to="." method="_on_h_scroll_bar_value_changed"]

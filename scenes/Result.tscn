@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dvbxia0jfnts6"]
+
+[ext_resource type="Texture2D" uid="uid://de4xfb4npvcl7" path="res://sprites/Jiho/JG_Jiho_0.png" id="1_n8ln0"]
+[ext_resource type="Script" uid="uid://ctrhtl4r8kc2k" path="res://scripts/show_result.gd" id="2_5m3t6"]
+[ext_resource type="Script" uid="uid://ugr8x43d8pmm" path="res://scripts/Menu/leave.gd" id="3_ulngk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ij2v"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5b7d"]
+bg_color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjvqw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Result" type="Node2D" unique_id=1859505662]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2106086822]
+offset_right = 1245.0
+offset_bottom = 664.0
+color = Color(0.56662554, 0.28633836, 0.12310655, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1672297609]
+texture_filter = 1
+position = Vector2(158, 510)
+scale = Vector2(3, 3)
+texture = ExtResource("1_n8ln0")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1214757464]
+offset_left = 520.0
+offset_right = 1249.0
+offset_bottom = 664.0
+
+[node name="Result" type="Label" parent="." unique_id=1264321404]
+offset_left = 744.0
+offset_top = 10.0
+offset_right = 923.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.9878982, 0.8072736, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "RESULT"
+
+[node name="Clear" type="Label" parent="." unique_id=1248995004]
+offset_left = 577.0
+offset_top = 313.0
+offset_right = 1081.0
+offset_bottom = 377.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "Cleared Microgames: 0"
+script = ExtResource("2_5m3t6")
+
+[node name="leave" type="Button" parent="." unique_id=1821811952]
+offset_left = 847.0
+offset_top = 557.0
+offset_right = 1112.0
+offset_bottom = 630.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.94791836, 0.9479181, 0, 1)
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_4ij2v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p5b7d")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_bjvqw")
+text = "menu"
+script = ExtResource("3_ulngk")
+
+[connection signal="pressed" from="leave" to="leave" method="_on_pressed"]

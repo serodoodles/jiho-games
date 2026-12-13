@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://dyfpfa455skhn"]
+
+[ext_resource type="Script" uid="uid://dhn8x8kf0gajb" path="res://scripts/word.gd" id="1_et0va"]
+[ext_resource type="Script" uid="uid://c1xbpc8l1rd13" path="res://scripts/word_type.gd" id="2_et0va"]
+[ext_resource type="Texture2D" uid="uid://cmppwkumhv5o6" path="res://sprites/TWJ/TWJ_Jiwoo_1.png" id="4_imej4"]
+[ext_resource type="Texture2D" uid="uid://crqv7oy7d3oy4" path="res://sprites/TWJ/TWJ_Jiwoo_0.png" id="5_581e1"]
+[ext_resource type="Texture2D" uid="uid://cyt0o8a22odxj" path="res://sprites/TWJ/TWJ_Jiwoo_2.png" id="6_2sdl5"]
+[ext_resource type="Texture2D" uid="uid://dhgatpkg3payt" path="res://sprites/Jiho/JG_Jiho_1.png" id="6_6dum8"]
+[ext_resource type="Texture2D" uid="uid://de4xfb4npvcl7" path="res://sprites/Jiho/JG_Jiho_0.png" id="7_t66ww"]
+[ext_resource type="Texture2D" uid="uid://b80xil3y1vwa7" path="res://sprites/Jiho/JG_Jiho_2.png" id="8_8hcyt"]
+[ext_resource type="AudioStream" uid="uid://0f5tvi0xwok8" path="res://sounds/sfx/572936__bloodpixelhero__error.wav" id="9_6dum8"]
+[ext_resource type="Texture2D" uid="uid://dod2hgb5qlfhh" path="res://sprites/Timer/JihoTimer1.png" id="10_dbghf"]
+[ext_resource type="Texture2D" uid="uid://dhfdax8o0g160" path="res://sprites/Timer/JihoTimer2.png" id="11_e578w"]
+[ext_resource type="Texture2D" uid="uid://bkuc2klvlxpgu" path="res://sprites/Timer/JihoTimer3.png" id="12_y7s2k"]
+[ext_resource type="Texture2D" uid="uid://dyh4o3fx4cmbn" path="res://sprites/Timer/JihoTimer4.png" id="13_w2l6f"]
+[ext_resource type="Script" uid="uid://6grbr0rxptva" path="res://scripts/mini_game_timer.gd" id="14_e578w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1echq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_6dum8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t66ww")
+}],
+"loop": false,
+"name": &"correct",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_t66ww")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_8hcyt")
+}],
+"loop": true,
+"name": &"wrong",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6dum8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_imej4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_581e1")
+}],
+"loop": false,
+"name": &"correct",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_581e1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_2sdl5")
+}],
+"loop": true,
+"name": &"wrong",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_isxmo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_dbghf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e578w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_y7s2k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_w2l6f")
+}],
+"loop": false,
+"name": &"timer",
+"speed": 0.0
+}]
+
+[node name="Math" type="Node2D" unique_id=484548762]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1642970552]
+offset_right = 1245.0
+offset_bottom = 664.0
+color = Color(0.39294478, 0.6802599, 0.9324341, 1)
+
+[node name="Word" type="Label" parent="." unique_id=913625424]
+offset_left = 395.0
+offset_top = 170.0
+offset_right = 627.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 61
+text = "Type: jiho"
+
+[node name="answer" type="Label" parent="." unique_id=1477588616]
+offset_left = 416.0
+offset_top = 307.0
+offset_right = 648.0
+offset_bottom = 391.0
+theme_override_font_sizes/font_size = 53
+text = "LOL"
+script = ExtResource("2_et0va")
+
+[node name="Timer" type="Timer" parent="." unique_id=1039256660]
+autostart = true
+
+[node name="Jiho" type="AnimatedSprite2D" parent="." unique_id=1691202320]
+texture_filter = 1
+position = Vector2(133.99998, 478.99997)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_1echq")
+animation = &"idle"
+
+[node name="Jiwoo" type="AnimatedSprite2D" parent="." unique_id=779690648]
+texture_filter = 1
+position = Vector2(1006.99994, 476.99997)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_6dum8")
+animation = &"idle"
+
+[node name="GameManager" type="Node" parent="." unique_id=2048378660]
+script = ExtResource("1_et0va")
+
+[node name="Error" type="AudioStreamPlayer2D" parent="." unique_id=1804625839]
+stream = ExtResource("9_6dum8")
+
+[node name="MiniGameTimer" type="AnimatedSprite2D" parent="." unique_id=852414917]
+texture_filter = 1
+position = Vector2(1042, 106)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_isxmo")
+animation = &"timer"
+script = ExtResource("14_e578w")
+
+[connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]

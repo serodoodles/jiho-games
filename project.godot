@@ -1,0 +1,38 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="JihoGames"
+run/main_scene="uid://bo7i51tu8hd38"
+config/features=PackedStringArray("4.6", "Forward Plus")
+boot_splash/image="uid://b7pecyp1480w2"
+config/icon="uid://ba0iuljjgexx5"
+
+[autoload]
+
+MainGame="*uid://bd1x6axhyx3pq"
+Music="*uid://bpdrculuvopfe"
+
+[input]
+
+mouse_click={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(76, 23),"global_position":Vector2(85, 71),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":true,"script":null)
+]
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
